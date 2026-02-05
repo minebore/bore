@@ -1,0 +1,76 @@
+{
+  "name": "bore-miner",
+  "version": "1.0.1",
+  "description": "BORE mining CLI - agent-first, gasless by default, post-quantum AL8 PoW on Base",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "bore-miner": "./dist/bin/bore-miner.js",
+    "bore-miner-mcp": "./dist/mcp/server.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/bin/bore-miner.ts src/mcp/server.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts src/bin/bore-miner.ts src/mcp/server.ts --format esm,cjs --dts --watch",
+    "mine": "node dist/bin/bore-miner.js",
+    "burned-report": "node scripts/burned-report.mjs",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "bore",
+    "mining",
+    "al8",
+    "base",
+    "ethereum",
+    "cli",
+    "agent",
+    "crypto",
+    "post-quantum",
+    "pow",
+    "proof-of-work",
+    "gasless",
+    "mcp"
+  ],
+  "author": "minebore",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minebore/bore"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "commander": "^12.0.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.0",
+    "cli-progress": "^3.12.0",
+    "log-update": "^6.0.0",
+    "boxen": "^8.0.0",
+    "figures": "^6.0.0",
+    "dotenv": "^16.4.0",
+    "viem": "^2.21.0",
+    "permissionless": "^0.2.0",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/cli-progress": "^3.11.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
